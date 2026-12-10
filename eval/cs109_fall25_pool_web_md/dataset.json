@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "course": "cs109",
+  "course_label": "CS109 Fall 2025 (web_md support pool)",
+  "cohort_label": "CS109 Fall 2025",
+  "target_activity_label": "web_md",
+  "kind": "support",
+  "target_q_id": "web_md",
+  "target_pset": "pset4",
+  "target_quarter": "fall25",
+  "lookback_days": 7,
+  "snapshot_horizons_min": [
+    5,
+    10,
+    15
+  ],
+  "course_context_ref": "utils.course_context:CS109_CONTEXT",
+  "assignment_brief_ref": "utils.briefs.cs109_web_md:WEB_MD_BRIEF",
+  "semantic_notes": [
+    "simulate_distributions content changed across quarters: fall25's version included Poisson sampling; win26's version dropped Poisson, which was split into a separate pset3 question (simulate_poi_exp)."
+  ]
+}

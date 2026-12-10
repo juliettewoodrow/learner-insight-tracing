@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "course": "cs109",
+  "course_label": "CS109 Winter 2026",
+  "kind": "eval",
+  "target_q_id": "bayes_irt",
+  "target_pset": "pset4",
+  "target_quarter": "win26",
+  "support_set": "cs109_fall25_pool_bayes_irt",
+  "lookback_days": 7,
+  "snapshot_horizons_min": [
+    5,
+    10,
+    15
+  ],
+  "splits": {
+    "train": "train_50",
+    "validation": "validation",
+    "test": "test"
+  },
+  "course_context_ref": "utils.course_context:CS109_CONTEXT",
+  "assignment_brief_ref": "utils.briefs.cs109_bayes_irt:BAYES_IRT_BRIEF"
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "course": "cs109",
+  "course_label": "CS109 Fall 2025 (bayes_irt support pool)",
+  "cohort_label": "CS109 Fall 2025",
+  "target_activity_label": "bayes_irt",
+  "kind": "support",
+  "target_q_id": "bayes_irt",
+  "target_pset": "pset3",
+  "target_quarter": "fall25",
+  "lookback_days": 7,
+  "snapshot_horizons_min": [
+    5,
+    10,
+    15
+  ],
+  "course_context_ref": "utils.course_context:CS109_CONTEXT",
+  "assignment_brief_ref": "utils.briefs.cs109_bayes_irt:BAYES_IRT_BRIEF",
+  "semantic_notes": [
+    "simulate_distributions content changed across quarters: fall25's version included Poisson sampling; win26's version dropped Poisson, which was split into a separate pset3 question (simulate_poi_exp). Affects how much Poisson practice a fall25 vs win26 student has had before bayes_irt."
+  ]
+}

@@ -1,0 +1,94 @@
+%% Prompt excerpts removed from lak27.tex for LAK27 (to publish in the open-source repo).
+
+\section{Prompt Excerpts}
+\label{app:prompts}
+
+We include abbreviated prompt excerpts to document the core evaluation and generation instructions. The full prompt text, including course-specific assignment descriptions, formatting wrappers, parsing code, and exact templates used in experiments, will be released with the code.
+
+\subsection{Conceptual Future Summary Prompt}
+\label{app:conceptual-future-prompt}
+
+This prompt converts a student's first \texttt{\{window\_minutes\}} minutes of work on the target assignment into the conceptual future summary \(y_i\), which is used as the primary target in conceptual prediction.
+
+\begin{promptbox}
+You are an expert computer science teacher. You will be given chronological snapshots showing one student's intermediate work during their first {window_minutes} minutes on a problem.
+
+Describe the student at a high level: what misconceptions they have, what they understand clearly, and anything they resolved during the window. Focus on conceptual understanding as revealed by behavior in the snapshots, not surface syntax or variable names. Only include claims directly supported by the snapshots.
+
+Return ONLY a JSON object with exactly these four keys:
+{
+  "overview": string,
+  "misconceptions": [{"claim": string, "evidence": string}, ...],
+  "clear_understandings": [{"claim": string, "evidence": string}, ...],
+  "resolved_during_window": [{"claim": string, "evidence": string}, ...]
+}
+
+Hard constraints:
+- Arrays can be empty. Do not pad.
+- Do not assert anything without direct evidence.
+- Do not quote variable names, function names, code tokens, syntax, indentation, formatting, or casing.
+- Write in plain teacher language.
+
+ASSIGNMENT:
+{assignment_brief}
+
+SNAPSHOTS:
+{snapshots_block}
+\end{promptbox}
+
+\subsection{Conceptual Prediction Scoring Prompt}
+\label{app:conceptual-prediction-prompt}
+
+This prompt scores an insight by asking whether it identifies the student's future conceptual trajectory among shuffled candidate futures from students working on the same assignment.
+
+\begin{promptbox}
+You are an expert computer science teacher. You will be shown a short summary of one student's prior understanding, misconceptions, habits, and strategies.
+
+You will then see several candidate concept-state accounts. Each candidate is a structured account of one real student's first {time_horizon} minutes of work on a new assignment. Each account contains: overview, misconceptions, clear understandings, and resolved during the window.
+
+TASK:
+Return a probability mass function estimating how likely each candidate is to be the future work account of the student described in the summary. Include "OTHER" for the probability that the student's actual future concept state is not represented by any listed candidate.
+
+Calibration guidance:
+- The candidate list is partial, not exhaustive.
+- Use OTHER when the summary is not specific enough to choose confidently, or when none of the listed candidates fit.
+
+Output ONLY JSON:
+{
+  "reasoning": "3 to 5 sentences referencing candidates by letter",
+  "pmf": {"A": number, "B": number, ..., "OTHER": number}
+}
+
+The PMF must include every candidate plus OTHER, and probabilities must sum to 1.
+
+PROBLEM:
+{assignment_brief}
+
+SUMMARY:
+{summary}
+
+CANDIDATES:
+{candidate_block}
+\end{promptbox}
+
+
+\subsection{Holistic Synthesis Prompt}
+
+
+The prompt used to synthesize a section-level holistic summary from the per-student Insights is reproduced below. At call time, the placeholder \texttt{\{weekly\_course\_context\}} is replaced with a rendered prose block describing the course week, and \texttt{\{student\_summaries\}} is replaced with the concatenated per-student Insights in the section. For the anonymous review version, institution and course names have been redacted.
+
+\begin{promptbox}
+You are an expert computer science teacher at [anonymized institution] with decades of experience teaching introductory programming. Below are text-based-knowledge-states describing what each student knows and doesn't know based on their work in the past 7 days in the course. Combine them into one 2-3 sentence summary of the entire section that a teacher will read when preparing to teach their next discussion section. In the summary, you should include what would be helpful for the teacher to know before teaching this group. But you should not try to tell them what to teach or how to teach. We don't want to infringe on their teaching creativity, we just want to describe their students and provide information.
+
+One thing to note is that many of the teachers are not native english speakers. So you need to write your summary in very clear and direct language. Don't use complicated technical terminology. And just describe the students, perhaps grouping them based on what they know / don't know etc.
+
+Here is some context on the course -
+
+\texttt{\{weekly\_course\_context\}}
+
+\texttt{\{student\_summaries\}}
+\end{promptbox}
+
+
+
+

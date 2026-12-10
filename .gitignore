@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+data/
+cache/
+eval/*/sets/
+eval/*/preprocessed/
+eval/*/summaries/
+eval/*/scores/
+eval/*/futures/
+eval/*/embeddings/
+*.html

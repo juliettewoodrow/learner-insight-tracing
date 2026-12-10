@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "course": "cip",
+  "course_label": "Code in Place 2024",
+  "kind": "eval",
+  "target_q_id": "khansole",
+  "support_set": "cip4_pool",
+  "lookback_days": 7,
+  "snapshot_horizons_min": [
+    5,
+    10,
+    15
+  ],
+  "splits": {
+    "train": "train_50",
+    "validation": "validation_300",
+    "test": "test"
+  },
+  "course_context_ref": "utils.course_context:CIP_CONTEXT",
+  "assignment_brief_ref": "utils.assignment:KHANSOLE_ASSIGNMENT_BRIEF"
+}

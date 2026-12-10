@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "course": "falconcode_cs110",
+  "course_label": "USAFA CS110 Fall 2021 (FalconCode v1)",
+  "kind": "eval",
+  "target_q_id": "lsn15_titanicfares",
+  "target_pset": null,
+  "target_quarter": "fa21",
+  "support_set": "falconcode_sp21_pool_lsn15_titanicfares",
+  "lookback_days": 7,
+  "snapshot_horizons_min": [
+    5,
+    10,
+    15
+  ],
+  "splits": {
+    "train": "train_50",
+    "validation": "validation",
+    "test": "test"
+  },
+  "course_context_ref": "utils.course_context:FALCONCODE_CS110_CONTEXT",
+  "assignment_brief_ref": "utils.briefs.falconcode_titanicfares:TITANICFARES_BRIEF"
+}

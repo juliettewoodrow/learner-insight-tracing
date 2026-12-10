@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "course": "cip",
+  "course_label": "Code in Place 2023 (CIP4)",
+  "kind": "support",
+  "target_q_id": "quizzlet",
+  "target_activity_label": "quizzlet",
+  "cohort_label": "CIP4"
+}

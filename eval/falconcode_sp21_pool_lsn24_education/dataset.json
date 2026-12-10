@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "course": "falconcode_cs110",
+  "course_label": "USAFA CS110 (sp21, FalconCode v1) -- support pool for lsn24_education",
+  "kind": "support",
+  "target_q_id": "lsn24_education",
+  "target_pset": null,
+  "target_quarter": "sp21",
+  "lookback_days": 7,
+  "snapshot_horizons_min": [
+    5,
+    10,
+    15
+  ]
+}
